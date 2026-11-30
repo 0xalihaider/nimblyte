@@ -1,0 +1,165 @@
+/* entrypoints/popup/style.css */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Silkscreen:wght@400&family=Space+Grotesk:wght@600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  /* Reason: Cloud-white and sky-blue surfaces feel light and calm instead of stark white. */
+  --nimblyte-bg: #f0f8ff;
+  --nimblyte-surface: #fcfdff;
+  --nimblyte-surface-subtle: #f6f3ff;
+  --nimblyte-surface-hover: #e1f0fb;
+
+  /* Reason: Deep ink keeps text contrast high on soft pastel surfaces. */
+  --nimblyte-ink: #1e2b55;
+  --nimblyte-ink-muted: #4a5b87;
+
+  /* Reason: Sky and lavender carry the brand mood while keeping controls clear. */
+  --nimblyte-accent-primary: #326fa7;
+  --nimblyte-accent-primary-hover: #275886;
+  --nimblyte-on-primary: #fcfdff;
+  --nimblyte-accent-lavender: #9685e7;
+  --nimblyte-accent-soft: #ece7ff;
+  --nimblyte-accent-warm: #ffe66d;
+  --nimblyte-accent-blush: #f2b5df;
+
+  --nimblyte-border: #dce5f5;
+  --nimblyte-focus-ring: rgba(50, 111, 167, 0.35);
+
+  /* Reason: Subtle shadows and a light top highlight give a tactile, non-cluttered feel. */
+  --nimblyte-shadow-card: 0 8px 24px rgba(30, 43, 85, 0.08);
+  --nimblyte-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  --nimblyte-radius-sm: 10px;
+  --nimblyte-radius-control: 14px;
+  --nimblyte-radius-card: 18px;
+  --nimblyte-radius-hero: 28px;
+
+  --nimblyte-motion-quick: 120ms;
+  --nimblyte-motion-standard: 180ms;
+  --nimblyte-motion-emphasis: 260ms;
+  --nimblyte-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+}
+
+.dark,
+[data-theme="dark"] {
+  /* Reason: Deep night-indigo surfaces protect eyes during late study sessions. */
+  --nimblyte-bg: #12182b;
+  --nimblyte-surface: #19213a;
+  --nimblyte-surface-subtle: #212b4a;
+  --nimblyte-surface-hover: #283459;
+
+  --nimblyte-ink: #f2f6ff;
+  --nimblyte-ink-muted: #a3b3d9;
+
+  --nimblyte-accent-primary: #78b5dc;
+  --nimblyte-accent-primary-hover: #97c7e6;
+  --nimblyte-on-primary: #12182b;
+  --nimblyte-accent-lavender: #b8a8ee;
+  --nimblyte-accent-soft: #29254a;
+  --nimblyte-accent-warm: #ffe66d;
+  --nimblyte-accent-blush: #f2b5df;
+
+  --nimblyte-border: #2c3961;
+  --nimblyte-focus-ring: rgba(120, 181, 220, 0.42);
+  --nimblyte-shadow-card: 0 12px 32px rgba(7, 11, 24, 0.42);
+  --nimblyte-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+@theme inline {
+  --color-bg: var(--nimblyte-bg);
+  --color-surface: var(--nimblyte-surface);
+  --color-surface-subtle: var(--nimblyte-surface-subtle);
+  --color-surface-hover: var(--nimblyte-surface-hover);
+  --color-ink: var(--nimblyte-ink);
+  --color-ink-muted: var(--nimblyte-ink-muted);
+  --color-primary: var(--nimblyte-accent-primary);
+  --color-primary-hover: var(--nimblyte-accent-primary-hover);
+  --color-on-primary: var(--nimblyte-on-primary);
+  --color-lavender: var(--nimblyte-accent-lavender);
+  --color-soft: var(--nimblyte-accent-soft);
+  --color-warm: var(--nimblyte-accent-warm);
+  --color-blush: var(--nimblyte-accent-blush);
+  --color-border: var(--nimblyte-border);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-pixel: var(--font-pixel);
+
+  --radius-sm: var(--nimblyte-radius-sm);
+  --radius-md: var(--nimblyte-radius-control);
+  --radius-lg: var(--nimblyte-radius-card);
+  --radius-xl: var(--nimblyte-radius-hero);
+}
+
+@layer base {
+  body {
+    background-color: var(--nimblyte-bg);
+    color: var(--nimblyte-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(
+    button,
+    [role="tab"],
+    input,
+    textarea,
+    [type="checkbox"]
+  ):focus-visible {
+    outline: 2px solid var(--nimblyte-accent-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--nimblyte-focus-ring);
+  }
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+@keyframes nimblyte-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) rotate(-12deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95) rotate(8deg);
+  }
+}
+
+.animate-nimblyte-glint {
+  animation: nimblyte-glint var(--nimblyte-motion-emphasis) var(--nimblyte-ease)
+    forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
