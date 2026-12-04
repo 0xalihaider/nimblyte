@@ -21,6 +21,7 @@ NIMBLYTE is an open-source, cross-browser focus companion for Chrome and Firefox
 - [Design Philosophy](#design-philosophy)
 - [Design System & Visual Identity](#design-system--visual-identity)
 - [Screenshots & Preview](#screenshots--preview)
+- [Social & Store Assets](#social--store-assets)
 - [Installation Guide](#installation-guide)
 - [Usage Instructions](#usage-instructions)
 - [Configuration & Customization](#configuration--customization)
@@ -98,7 +99,7 @@ NIMBLYTE is guided by **Futuristic Nostalgia**—an aesthetic that pairs a dream
 
 ## Design System & Visual Identity
 
-NIMBLYTE's UI tokens are defined in `entrypoints/popup/style.css` and documented in `NIMBLYTE_Design_System_v1.pdf`.
+NIMBLYTE's implemented UI tokens are defined in `entrypoints/popup/style.css`. The palette and Futuristic Nostalgia direction follow the supplied NIMBLYTE brand kit.
 
 ### Color Palette (60 / 25 / 10 / 5 Rule)
 
@@ -124,25 +125,44 @@ NIMBLYTE's UI tokens are defined in `entrypoints/popup/style.css` and documented
 
 ## Screenshots & Preview
 
-> **[PLACEHOLDER: Add screenshots of the extension popup, onboarding flow, YouTube Studio view, and Calm Pause (`blocked.html`) page]**
+These screenshots are captured from the installed Chrome extension using the sample profile **Ali Haider · Programming · React, NextJS, NestJS**. Browser chrome and surrounding desktop space have been cropped; the extension UI itself is preserved.
 
-| Extension Popup (Focus & Sites) | YouTube Studio & Sequence Panel | Calm Pause Overlay (`blocked.html`) |
-| :---: | :---: | :---: |
-| `![Popup Preview](docs/screenshots/popup-preview.png)` | `![YouTube Studio Preview](docs/screenshots/youtube-studio.png)` | `![Blocked Page Preview](docs/screenshots/blocked-overlay.png)` |
+| Onboarding · Study profile | Onboarding · Focus schedule |
+| :---: | :---: |
+| ![Study profile setup showing Ali Haider, Programming, and React, NextJS, and NestJS topic tags](docs/screenshots/onboarding-profile.jpg) | ![Focus schedule setup with scheduled hours and selected study days](docs/screenshots/onboarding-schedule.jpg) |
+
+| Main popup · Sites | Main popup · YouTube controls |
+| :---: | :---: |
+| ![NIMBLYTE main popup with focus active and the Sites tab selected](docs/screenshots/popup-sites.jpg) | ![YouTube tab showing distraction controls for the feed, sidebar, Shorts, and comments](docs/screenshots/popup-youtube.jpg) |
+
+| Main popup · Notes | Main popup · AI Guard |
+| :---: | :---: |
+| ![Notes tab with saved study moments search and favorites controls](docs/screenshots/popup-notes.jpg) | ![Optional AI Guard tab with the Gemini API key field left empty](docs/screenshots/popup-ai-guard.jpg) |
+
+The YouTube image shows the extension's **YouTube settings tab**. The in-page Video Sequence panel and Calm Pause page are separate features; they are described below, but a browser capture of those pages was not included in the supplied screenshots.
+
+### Social & Store Assets
+
+Ready-to-use NIMBLYTE promotional graphics are in [`social-images/`](social-images/):
+
+- [Square social post · 1080 × 1080](social-images/nimblyte-social-square.png)
+- [Landscape social post · 1280 × 720](social-images/nimblyte-social-landscape.png)
+- [Vertical story · 1080 × 1920](social-images/nimblyte-social-story.png)
+- [Chrome Web Store promo tile · 440 × 280](social-images/nimblyte-chrome-store-tile.png)
 
 ---
 
 ## Installation Guide
 
-### Option A: Install from Browser Stores
-- **Chrome Web Store:** `[PLACEHOLDER: Chrome Web Store URL]`
-- **Firefox Add-ons (AMO):** `[PLACEHOLDER: Firefox Add-ons URL]`
+### Browser Store Availability
 
-### Option B: Load Locally from Source (Developer Mode)
+NIMBLYTE does not currently have Chrome Web Store or Firefox Add-ons listing links in this repository. Use the local developer installation below.
+
+### Load Locally from Source (Developer Mode)
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/[PLACEHOLDER: org-or-username]/nimblyte.git
+   git clone https://github.com/0xalihaider/nimblyte.git
    cd nimblyte
    ```
 
@@ -207,6 +227,7 @@ nimblyte/
 ├── assets/                          # Brand illustrations, pixel mascot, sky backgrounds & SVG patterns
 │   ├── extensionIconBig.png
 │   ├── extensionIconSmall.png
+│   ├── ExtensionImages/              # Original Chrome screenshots with a frame-by-frame index
 │   ├── hero-sky-background-original.png
 │   ├── nimblyte-gradient-background.jpg
 │   ├── nimblyte-hero-sky-16x9.jpg
@@ -216,6 +237,9 @@ nimblyte/
 │   ├── pixel-cloud.png
 │   ├── sparkle.png
 │   └── sparkle2.png
+├── docs/
+│   └── screenshots/                  # Branded onboarding and popup walkthrough figures
+├── social-images/                    # Social post, story, landscape & store promo graphics
 ├── components/
 │   └── ui/
 │       └── modern-primitives.tsx    # Reusable animated pill tabs, surface cards & status pills
@@ -292,7 +316,7 @@ Contributions that align with NIMBLYTE's calm, accessible, student-first design 
 3. **Type-Check Before Submitting:** Run `npm run compile` and verify both `npm run build` and `npm run build:firefox` succeed without errors.
 4. **Open a Pull Request:** Provide a clear description of the problem solved, screenshots for any UI changes, and test steps.
 
-> **[PLACEHOLDER: Add link to `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` once created]**
+For substantive changes, include the affected browser, reproduction steps, and screenshots for visual updates in your pull request.
 
 ---
 
