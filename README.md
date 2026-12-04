@@ -21,7 +21,6 @@ NIMBLYTE is an open-source, cross-browser focus companion for Chrome and Firefox
 - [Design Philosophy](#design-philosophy)
 - [Design System & Visual Identity](#design-system--visual-identity)
 - [Screenshots & Preview](#screenshots--preview)
-- [Social & Store Assets](#social--store-assets)
 - [Installation Guide](#installation-guide)
 - [Usage Instructions](#usage-instructions)
 - [Configuration & Customization](#configuration--customization)
@@ -141,15 +140,6 @@ These screenshots are captured from the installed Chrome extension using the sam
 
 The YouTube image shows the extension's **YouTube settings tab**. The in-page Video Sequence panel and Calm Pause page are separate features; they are described below, but a browser capture of those pages was not included in the supplied screenshots.
 
-### Social & Store Assets
-
-Ready-to-use NIMBLYTE promotional graphics are in [`social-images/`](social-images/):
-
-- [Square social post · 1080 × 1080](social-images/nimblyte-social-square.png)
-- [Landscape social post · 1280 × 720](social-images/nimblyte-social-landscape.png)
-- [Vertical story · 1080 × 1920](social-images/nimblyte-social-story.png)
-- [Chrome Web Store promo tile · 440 × 280](social-images/nimblyte-chrome-store-tile.png)
-
 ---
 
 ## Installation Guide
@@ -239,7 +229,6 @@ nimblyte/
 │   └── sparkle2.png
 ├── docs/
 │   └── screenshots/                  # Branded onboarding and popup walkthrough figures
-├── social-images/                    # Social post, story, landscape & store promo graphics
 ├── components/
 │   └── ui/
 │       └── modern-primitives.tsx    # Reusable animated pill tabs, surface cards & status pills
